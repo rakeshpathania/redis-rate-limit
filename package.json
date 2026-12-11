@@ -1,0 +1,98 @@
+{
+  "name": "@rakeshpathania/redis-rate-limit",
+  "version": "0.1.0",
+  "description": "Atomic Redis rate limiting for Express and NestJS: token bucket, sliding window and fixed window, with standard RateLimit headers",
+  "license": "MIT",
+  "author": "Rakesh Pathania",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rakeshpathania/redis-rate-limit.git"
+  },
+  "keywords": [
+    "rate-limit",
+    "rate-limiter",
+    "redis",
+    "express",
+    "nestjs",
+    "token-bucket",
+    "sliding-window",
+    "throttle"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./nestjs": {
+      "types": "./dist/nestjs/index.d.ts",
+      "default": "./dist/nestjs/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "nestjs": [
+        "dist/nestjs/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --config jest.config.js",
+    "test:integration": "jest --config jest.integration.config.js --runInBand",
+    "example": "node examples/express-server.js"
+  },
+  "peerDependencies": {
+    "@nestjs/common": ">=9",
+    "@nestjs/core": ">=9",
+    "ioredis": ">=5",
+    "redis": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "ioredis": {
+      "optional": true
+    },
+    "redis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-express": "^11.2.12",
+    "@nestjs/testing": "^11.2.12",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "@types/supertest": "^7.2.1",
+    "express": "^5.3.0",
+    "ioredis": "^6.1.1",
+    "jest": "^30.5.2",
+    "redis": "^6.4.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "~5.9"
+  }
+}

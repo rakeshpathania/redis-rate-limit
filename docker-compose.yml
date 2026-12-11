@@ -1,0 +1,25 @@
+# Redis plus the example API, to try the limiters by hand:
+#   docker compose up --build
+#   for i in $(seq 1 25); do curl -s -o /dev/null -w '%{http_code} ' localhost:3000/api/items; done
+name: redis-rate-limit
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  example:
+    build: .
+    environment:
+      REDIS_URL: redis://redis:6379
+    ports: ["3000:3000"]
+    depends_on:
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/health || exit 1"]
+      interval: 5s
+      retries: 20
