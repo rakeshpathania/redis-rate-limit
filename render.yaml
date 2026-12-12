@@ -1,0 +1,23 @@
+# Render Blueprint for a free live demo of the example API in examples/.
+# It uses the free Key Value (Redis) instance "demo-redis" created by the
+# event-ingestion-pipeline Blueprint (a workspace gets one free instance), so deploy
+# that one first. See "Live demo" in the README.
+services:
+  - type: web
+    name: redis-rate-limit-demo
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: demo-redis
+          property: connectionString
+      # Render puts its proxies in front of the app; take the client from the left-most
+      # X-Forwarded-For address so each visitor gets their own limits (demo only).
+      - key: TRUST_PROXY
+        value: "true"

@@ -13,11 +13,19 @@ const search = new SlidingWindowLimiter({ store: redis, prefix: 'demo:search:', 
 // Login attempts per username: 5 per 15 minutes.
 const login = new FixedWindowLimiter({ store: redis, prefix: 'demo:login:', limit: 5, windowMs: 15 * 60_000 });
 
+// How many proxies sit in front of the app, so req.ip is the client: a number of hops,
+// or "true" to take the left-most X-Forwarded-For address (fine for a demo, but a client
+// can spoof that header, so count the hops in production).
+const trustProxy = process.env.TRUST_PROXY ?? '1';
 const app = express();
-app.set('trust proxy', 1); // so req.ip is the client when running behind one proxy
+app.set('trust proxy', trustProxy === 'true' ? true : trustProxy === 'false' ? false : Number(trustProxy));
 app.use(express.json());
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+
+// A page with buttons that exercise the limiters from the browser.
+const demoPage = require('./demo-page');
+app.get('/', (_req, res) => res.type('html').send(demoPage));
 
 app.use('/api', rateLimit({ limiter: api, onError: (err) => console.error('rate limiter error:', err.message) }));
 

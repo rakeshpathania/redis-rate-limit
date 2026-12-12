@@ -16,6 +16,14 @@ Atomic, distributed rate limiting for Node.js on Redis, with ready-made Express 
 
 > Status: 0.1.0, not yet published to npm. Install it from GitHub for now (see below).
 
+## Live demo
+
+**Link coming soon.** Once it's deployed, the demo URL opens a page with buttons that fire bursts of requests at the [example API](examples/express-server.js) and show which ones each limiter lets through, with the `RateLimit` and `Retry-After` headers.
+
+It runs on free hosting, so it sleeps when idle and the first request can take up to a minute.
+
+To deploy your own, the repo includes a [Render Blueprint](render.yaml) for a free web service. It expects a Redis instance named `demo-redis` in the same Render workspace (the [event-ingestion-pipeline](https://github.com/rakeshpathania/event-ingestion-pipeline) Blueprint creates one, since a workspace gets one free instance). Any other Redis works too: set `REDIS_URL`. Behind a proxy, set `TRUST_PROXY` to the number of proxy hops so each client is limited on its own address.
+
 ## Install
 
 ```bash
